@@ -1,0 +1,45 @@
+services:
+  qdrant:
+    ports:
+      - "6333:6333"   # REST API + dashboard (http://localhost:6333/dashboard)
+      - "6334:6334"   # gRPC
+
+  ai_app:
+    build:
+      target: dev
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=1
+
+  celery:
+    build:
+      target: dev
+    volumes:
+      - ./backend:/app
+
+  celery_beat:
+    build:
+      target: dev
+    volumes:
+      - ./backend:/app
+
+  call_agent:
+    build:
+      target: dev
+    volumes:
+      - ./backend:/app/backend
+      - ./call_agent:/app/call_agent
+    ports:
+      - "40387:40387"
+
+  web:
+    build:
+      target: dev
+    volumes:
+      - ./frontend/web:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"

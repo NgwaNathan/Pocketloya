@@ -1,0 +1,20 @@
+{
+  "title": "RAG Pipeline - Document Ingestion",
+  "nodes": [
+    { "id": "load",     "type": "start",   "text": "Raw legal document loaded\nfrom the data folder",                 "x": 310, "y": 40 },
+    { "id": "clean",    "type": "process", "text": "Reader cleans the text\nand removes noise",                       "x": 300, "y": 150 },
+    { "id": "hierarchy","type": "process", "text": "Hierarchy engine detects headings\nand legal units (articles / sections)", "x": 300, "y": 260 },
+    { "id": "record",   "type": "process", "text": "Convert each legal unit into a\nstructured record (text + metadata)", "x": 300, "y": 370 },
+    { "id": "chunk",    "type": "process", "text": "Divide the record into\nsearchable chunks",                       "x": 300, "y": 480 },
+    { "id": "embed",    "type": "process", "text": "Generate an embedding\nfor each chunk",                            "x": 300, "y": 590 },
+    { "id": "qdrant",   "type": "store",   "text": "Upload chunks + embeddings\n+ metadata to Qdrant",                 "x": 325, "y": 700 }
+  ],
+  "edges": [
+    { "from": "load",      "to": "clean" },
+    { "from": "clean",     "to": "hierarchy" },
+    { "from": "hierarchy", "to": "record" },
+    { "from": "record",    "to": "chunk" },
+    { "from": "chunk",     "to": "embed" },
+    { "from": "embed",     "to": "qdrant" }
+  ]
+}

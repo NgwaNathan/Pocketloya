@@ -1,0 +1,25 @@
+{
+  "title": "Caching - Level 1: Configuration Caching (read-through)",
+  "nodes": [
+    { "id": "need",  "type": "start",    "text": "Backend needs a config value\n(LEX config, rates, tier, ...)", "x": 290, "y": 40 },
+    { "id": "cache", "type": "decision", "text": "Value in\nRedis cache?",                                    "x": 300, "y": 160 },
+    { "id": "hit",   "type": "end",      "text": "Return the\ncached value",                                  "x": 600, "y": 178 },
+    { "id": "db",    "type": "process",  "text": "Query the\ndatabase",                                        "x": 290, "y": 320 },
+    { "id": "store", "type": "process",  "text": "Write value to Redis\n(with TTL safety net)",               "x": 290, "y": 430 },
+    { "id": "ret",   "type": "end",      "text": "Return the value\nto the caller",                            "x": 300, "y": 540 },
+
+    { "id": "inval", "type": "start",    "text": "Admin saves or deletes\na config model",                    "x": 560, "y": 330 },
+    { "id": "sig",   "type": "process",  "text": "Invalidation\nsignal fires",                                 "x": 570, "y": 440 },
+    { "id": "del",   "type": "process",  "text": "Delete the affected\ncache keys in Redis",                   "x": 560, "y": 550 }
+  ],
+  "edges": [
+    { "from": "need",  "to": "cache" },
+    { "from": "cache", "to": "hit", "label": "Yes (hit)" },
+    { "from": "cache", "to": "db",  "label": "No (miss)" },
+    { "from": "db",    "to": "store" },
+    { "from": "store", "to": "ret" },
+
+    { "from": "inval", "to": "sig" },
+    { "from": "sig",   "to": "del" }
+  ]
+}

@@ -1,0 +1,51 @@
+services:
+  qdrant:
+    networks:
+      - tutor_local_default
+
+  ai_app:
+    build:
+      target: prod
+    environment:
+      - DEBUG=0
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app
+    networks:
+      - tutor_local_default
+
+  # Celery workers share the same backend code + SQLite DB + media as the API,
+  # so they must mount the same host directory — otherwise each container gets
+  # its own copy of db.sqlite3 and they drift apart.
+  celery:
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app
+    networks:
+      - tutor_local_default
+
+  celery_beat:
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app
+    networks:
+      - tutor_local_default
+
+  call_agent:
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app/backend
+      - ./call_agent:/app/call_agent
+    networks:
+      - tutor_local_default
+
+  web:
+    build:
+      target: prod
+    restart: unless-stopped
+    networks:
+      - tutor_local_default
+
+networks:
+  tutor_local_default:
+    external: true

@@ -1,0 +1,64 @@
+{
+  "entities": [
+    { "id": "User", "name": "User", "weak": false, "attributes": [
+      { "name": "id", "key": true },
+      { "name": "phone_number" },
+      { "name": "name" },
+      { "name": "language_preference" }
+    ] },
+
+    { "id": "UserProfile", "name": "UserProfile", "weak": true, "attributes": [
+      { "name": "occupation" },
+      { "name": "life_situations", "multi": true },
+      { "name": "legal_interests", "multi": true }
+    ] },
+
+    { "id": "Wallet", "name": "Wallet", "weak": false, "attributes": [
+      { "name": "id", "key": true },
+      { "name": "balance" },
+      { "name": "currency" }
+    ] },
+
+    { "id": "ChatSession", "name": "ChatSession", "weak": false, "attributes": [
+      { "name": "id", "key": true },
+      { "name": "channel" },
+      { "name": "summary" }
+    ] },
+
+    { "id": "ChatMessage", "name": "ChatMessage", "weak": true, "attributes": [
+      { "name": "role" },
+      { "name": "content" },
+      { "name": "created_at" }
+    ] },
+
+    { "id": "Case", "name": "Case", "weak": false, "attributes": [
+      { "name": "id", "key": true },
+      { "name": "urgency" },
+      { "name": "budget" },
+      { "name": "status" }
+    ] },
+
+    { "id": "DocumentTemplate", "name": "DocumentTemplate", "weak": false, "attributes": [
+      { "name": "id", "key": true },
+      { "name": "document_type" },
+      { "name": "name" }
+    ] },
+
+    { "id": "DocumentGeneration", "name": "DocumentGeneration", "weak": false, "attributes": [
+      { "name": "id", "key": true },
+      { "name": "status" },
+      { "name": "created_at" }
+    ] }
+  ],
+
+  "relationships": [
+    { "name": "has",       "from": "User",        "to": "UserProfile",        "identifying": true,  "fromCard": "1", "toCard": "1" },
+    { "name": "owns",      "from": "User",        "to": "Wallet",             "fromCard": "1", "toCard": "1" },
+    { "name": "starts",    "from": "User",        "to": "ChatSession",        "fromCard": "1", "toCard": "N" },
+    { "name": "contains",  "from": "ChatSession", "to": "ChatMessage",        "identifying": true,  "fromCard": "1", "toCard": "N" },
+    { "name": "raises",    "from": "User",        "to": "Case",               "fromCard": "1", "toCard": "N" },
+    { "name": "saved as",  "from": "ChatSession", "to": "Case",               "fromCard": "1", "toCard": "N" },
+    { "name": "requests",  "from": "User",        "to": "DocumentGeneration", "fromCard": "1", "toCard": "N" },
+    { "name": "used in",   "from": "DocumentTemplate", "to": "DocumentGeneration", "fromCard": "1", "toCard": "N" }
+  ]
+}

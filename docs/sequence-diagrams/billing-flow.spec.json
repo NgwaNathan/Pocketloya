@@ -1,0 +1,31 @@
+{
+  "name": "PocketLoya",
+  "diagram": "Billing Flow",
+
+  "lifelines": [
+    { "id": "user",    "name": "User" },
+    { "id": "backend", "name": "Backend (ChatConsumer)" },
+    { "id": "billing", "name": "BillingService" },
+    { "id": "wallet",  "name": "Wallet" },
+    { "id": "ai",      "name": "AI Provider" },
+    { "id": "ledger",  "name": "Ledger (LexUsage)" }
+  ],
+
+  "messages": [
+    { "from": "user",    "to": "backend", "name": "ask(question, idempotency_key)", "sort": "synchCall" },
+    { "from": "backend", "to": "billing", "name": "begin_request()",                "sort": "synchCall" },
+    { "from": "billing", "to": "billing", "name": "estimate_request_cost()",        "sort": "synchCall" },
+    { "from": "billing", "to": "wallet",  "name": "reserve / debit(estimated LEX)", "sort": "synchCall" },
+    { "from": "wallet",  "to": "billing", "name": "reservation held",               "sort": "reply" },
+    { "from": "billing", "to": "backend", "name": "reservation",                    "sort": "reply" },
+    { "from": "backend", "to": "ai",      "name": "generate answer(prompt)",        "sort": "synchCall" },
+    { "from": "ai",      "to": "backend", "name": "answer + token usage",           "sort": "reply" },
+    { "from": "backend", "to": "billing", "name": "complete_stage(actual tokens)",  "sort": "synchCall" },
+    { "from": "billing", "to": "billing", "name": "compute_lex()",                  "sort": "synchCall" },
+    { "from": "billing", "to": "ledger",  "name": "record LexUsage",                "sort": "createMessage" },
+    { "from": "backend", "to": "billing", "name": "reconcile_request()",            "sort": "synchCall" },
+    { "from": "billing", "to": "wallet",  "name": "refund(unused LEX)",             "sort": "synchCall" },
+    { "from": "wallet",  "to": "billing", "name": "ok",                             "sort": "reply" },
+    { "from": "backend", "to": "user",    "name": "answer",                         "sort": "reply" }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "240964603116",
+    "project_id": "pocketloya",
+    "storage_bucket": "pocketloya.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:240964603116:android:756864f1520b6ddfd6a9c9",
+        "android_client_info": {
+          "package_name": "com.pocketloya.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDeSo-axknsnksg3IvKHEQORsvW4ReikQU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

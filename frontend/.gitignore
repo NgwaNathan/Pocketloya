@@ -1,0 +1,29 @@
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ── IDEs ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Python cache (any service) ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# ── Node / frontend ───────────────────────────────────────────────────────────
+node_modules/
+.next/
+dist/
+build/
+.expo/
+
+# ── Service-level secrets — each service keeps its own .env ──────────────────
+# (individual .gitignore files in backend/, frontend/, etc. ignore their .env)
+.env
+.env.local

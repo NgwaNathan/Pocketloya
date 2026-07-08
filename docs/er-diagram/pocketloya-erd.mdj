@@ -1,0 +1,2453 @@
+{
+  "_type": "Project",
+  "_id": "project-0001",
+  "name": "PocketLoya",
+  "ownedElements": [
+    {
+      "_type": "ERDDataModel",
+      "_id": "datamodel-0002",
+      "_parent": {
+        "$ref": "project-0001"
+      },
+      "name": "Data Model",
+      "ownedElements": [
+        {
+          "_type": "ERDDiagram",
+          "_id": "diagram-0003",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "Entity Relationship Diagram",
+          "defaultDiagram": true,
+          "ownedViews": [
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0116",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0004"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 60,
+              "top": 60,
+              "width": 171,
+              "height": 127
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0117",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0011"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 343,
+              "top": 60,
+              "width": 220,
+              "height": 143
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0118",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0019"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 633,
+              "top": 60,
+              "width": 206,
+              "height": 127
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0119",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0026"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 909,
+              "top": 60,
+              "width": 171,
+              "height": 95
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0120",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0031"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 1199,
+              "top": 60,
+              "width": 171,
+              "height": 111
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0121",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0037"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 60,
+              "top": 273,
+              "width": 171,
+              "height": 111
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0122",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0043"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 343,
+              "top": 273,
+              "width": 220,
+              "height": 111
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0123",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0049"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 633,
+              "top": 273,
+              "width": 171,
+              "height": 127
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0124",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0056"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 909,
+              "top": 273,
+              "width": 220,
+              "height": 111
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0125",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0062"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 1199,
+              "top": 273,
+              "width": 199,
+              "height": 127
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0126",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0069"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 60,
+              "top": 470,
+              "width": 213,
+              "height": 111
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0127",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0075"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 343,
+              "top": 470,
+              "width": 220,
+              "height": 127
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0128",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0082"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 633,
+              "top": 470,
+              "width": 192,
+              "height": 127
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0129",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0089"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 909,
+              "top": 470,
+              "width": 171,
+              "height": 111
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0130",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0095"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 1199,
+              "top": 470,
+              "width": 192,
+              "height": 111
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0131",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0101"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 60,
+              "top": 667,
+              "width": 213,
+              "height": 95
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0132",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0106"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 343,
+              "top": 667,
+              "width": 192,
+              "height": 95
+            },
+            {
+              "_type": "ERDEntityView",
+              "_id": "entityview-0133",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "entity-0111"
+              },
+              "fontColor": "#000000",
+              "fillColor": "#ffffff",
+              "lineColor": "#000000",
+              "left": 633,
+              "top": 667,
+              "width": 192,
+              "height": 95
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0137",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0134"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0117"
+              },
+              "tail": {
+                "$ref": "entityview-0116"
+              },
+              "lineStyle": 1,
+              "points": "231:125;343:128"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0141",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0138"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0117"
+              },
+              "tail": {
+                "$ref": "entityview-0117"
+              },
+              "lineStyle": 1,
+              "points": "453:131;453:131"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0145",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0142"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0118"
+              },
+              "tail": {
+                "$ref": "entityview-0117"
+              },
+              "lineStyle": 1,
+              "points": "563:128;633:126"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0149",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0146"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0119"
+              },
+              "tail": {
+                "$ref": "entityview-0117"
+              },
+              "lineStyle": 1,
+              "points": "563:126;909:111"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0153",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0150"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0120"
+              },
+              "tail": {
+                "$ref": "entityview-0117"
+              },
+              "lineStyle": 1,
+              "points": "563:129;1199:117"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0157",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0154"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0121"
+              },
+              "tail": {
+                "$ref": "entityview-0120"
+              },
+              "lineStyle": 1,
+              "points": "1199:131;231:312"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0161",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0158"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0122"
+              },
+              "tail": {
+                "$ref": "entityview-0117"
+              },
+              "lineStyle": 1,
+              "points": "453:203;453:273"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0165",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0162"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0123"
+              },
+              "tail": {
+                "$ref": "entityview-0117"
+              },
+              "lineStyle": 1,
+              "points": "545:203;636:273"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0169",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0166"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0123"
+              },
+              "tail": {
+                "$ref": "entityview-0120"
+              },
+              "lineStyle": 1,
+              "points": "1199:148;804:303"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0173",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0170"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0125"
+              },
+              "tail": {
+                "$ref": "entityview-0117"
+              },
+              "lineStyle": 1,
+              "points": "563:158;1199:312"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0177",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0174"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0125"
+              },
+              "tail": {
+                "$ref": "entityview-0124"
+              },
+              "lineStyle": 1,
+              "points": "1129:331;1199:333"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0181",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0178"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0126"
+              },
+              "tail": {
+                "$ref": "entityview-0117"
+              },
+              "lineStyle": 1,
+              "points": "401:203;206:470"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0185",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0182"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0126"
+              },
+              "tail": {
+                "$ref": "entityview-0122"
+              },
+              "lineStyle": 1,
+              "points": "372:384;247:470"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0189",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0186"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0127"
+              },
+              "tail": {
+                "$ref": "entityview-0117"
+              },
+              "lineStyle": 1,
+              "points": "453:203;453:470"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0193",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0190"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0128"
+              },
+              "tail": {
+                "$ref": "entityview-0116"
+              },
+              "lineStyle": 1,
+              "points": "231:183;638:470"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0197",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0194"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0129"
+              },
+              "tail": {
+                "$ref": "entityview-0117"
+              },
+              "lineStyle": 1,
+              "points": "551:203;918:470"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0201",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0198"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0129"
+              },
+              "tail": {
+                "$ref": "entityview-0128"
+              },
+              "lineStyle": 1,
+              "points": "825:530;909:528"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0205",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0202"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0130"
+              },
+              "tail": {
+                "$ref": "entityview-0116"
+              },
+              "lineStyle": 1,
+              "points": "231:153;1199:491"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0209",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0206"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0131"
+              },
+              "tail": {
+                "$ref": "entityview-0116"
+              },
+              "lineStyle": 1,
+              "points": "147:187;164:667"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0213",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0210"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0132"
+              },
+              "tail": {
+                "$ref": "entityview-0116"
+              },
+              "lineStyle": 1,
+              "points": "177:187;415:667"
+            },
+            {
+              "_type": "ERDRelationshipView",
+              "_id": "relview-0217",
+              "_parent": {
+                "$ref": "diagram-0003"
+              },
+              "model": {
+                "$ref": "erdrel-0214"
+              },
+              "lineColor": "#000000",
+              "head": {
+                "$ref": "entityview-0133"
+              },
+              "tail": {
+                "$ref": "entityview-0116"
+              },
+              "lineStyle": 1,
+              "points": "208:187;682:667"
+            }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0004",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "SupportedCountry",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0005",
+              "_parent": {
+                "$ref": "entity-0004"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0006",
+              "_parent": {
+                "$ref": "entity-0004"
+              },
+              "name": "country_code",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0007",
+              "_parent": {
+                "$ref": "entity-0004"
+              },
+              "name": "long_name",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0008",
+              "_parent": {
+                "$ref": "entity-0004"
+              },
+              "name": "currency",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0009",
+              "_parent": {
+                "$ref": "entity-0004"
+              },
+              "name": "timezone",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0010",
+              "_parent": {
+                "$ref": "entity-0004"
+              },
+              "name": "is_active",
+              "type": "BOOLEAN"
+            }
+          ],
+          "ownedElements": [
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0134",
+              "_parent": {
+                "$ref": "entity-0004"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0135",
+                "_parent": {
+                  "$ref": "erdrel-0134"
+                },
+                "reference": {
+                  "$ref": "entity-0004"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0136",
+                "_parent": {
+                  "$ref": "erdrel-0134"
+                },
+                "reference": {
+                  "$ref": "entity-0011"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false
+            },
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0190",
+              "_parent": {
+                "$ref": "entity-0004"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0191",
+                "_parent": {
+                  "$ref": "erdrel-0190"
+                },
+                "reference": {
+                  "$ref": "entity-0004"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0192",
+                "_parent": {
+                  "$ref": "erdrel-0190"
+                },
+                "reference": {
+                  "$ref": "entity-0082"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false
+            },
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0202",
+              "_parent": {
+                "$ref": "entity-0004"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0203",
+                "_parent": {
+                  "$ref": "erdrel-0202"
+                },
+                "reference": {
+                  "$ref": "entity-0004"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0204",
+                "_parent": {
+                  "$ref": "erdrel-0202"
+                },
+                "reference": {
+                  "$ref": "entity-0095"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false
+            },
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0206",
+              "_parent": {
+                "$ref": "entity-0004"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0207",
+                "_parent": {
+                  "$ref": "erdrel-0206"
+                },
+                "reference": {
+                  "$ref": "entity-0004"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0208",
+                "_parent": {
+                  "$ref": "erdrel-0206"
+                },
+                "reference": {
+                  "$ref": "entity-0101"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false
+            },
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0210",
+              "_parent": {
+                "$ref": "entity-0004"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0211",
+                "_parent": {
+                  "$ref": "erdrel-0210"
+                },
+                "reference": {
+                  "$ref": "entity-0004"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0212",
+                "_parent": {
+                  "$ref": "erdrel-0210"
+                },
+                "reference": {
+                  "$ref": "entity-0106"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false
+            },
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0214",
+              "_parent": {
+                "$ref": "entity-0004"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0215",
+                "_parent": {
+                  "$ref": "erdrel-0214"
+                },
+                "reference": {
+                  "$ref": "entity-0004"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0216",
+                "_parent": {
+                  "$ref": "erdrel-0214"
+                },
+                "reference": {
+                  "$ref": "entity-0111"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false
+            }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0011",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "User",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0012",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0013",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "name": "phone_number",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0014",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "name": "name",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0015",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "name": "country_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0016",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "name": "referred_by_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0017",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "name": "language_preference",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0018",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "name": "created_at",
+              "type": "TIMESTAMP"
+            }
+          ],
+          "ownedElements": [
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0138",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0139",
+                "_parent": {
+                  "$ref": "erdrel-0138"
+                },
+                "reference": {
+                  "$ref": "entity-0011"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0140",
+                "_parent": {
+                  "$ref": "erdrel-0138"
+                },
+                "reference": {
+                  "$ref": "entity-0011"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false,
+              "name": "refers"
+            },
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0142",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0143",
+                "_parent": {
+                  "$ref": "erdrel-0142"
+                },
+                "reference": {
+                  "$ref": "entity-0011"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0144",
+                "_parent": {
+                  "$ref": "erdrel-0142"
+                },
+                "reference": {
+                  "$ref": "entity-0019"
+                },
+                "cardinality": "1"
+              },
+              "identifying": true
+            },
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0146",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0147",
+                "_parent": {
+                  "$ref": "erdrel-0146"
+                },
+                "reference": {
+                  "$ref": "entity-0011"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0148",
+                "_parent": {
+                  "$ref": "erdrel-0146"
+                },
+                "reference": {
+                  "$ref": "entity-0026"
+                },
+                "cardinality": "1"
+              },
+              "identifying": false
+            },
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0150",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0151",
+                "_parent": {
+                  "$ref": "erdrel-0150"
+                },
+                "reference": {
+                  "$ref": "entity-0011"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0152",
+                "_parent": {
+                  "$ref": "erdrel-0150"
+                },
+                "reference": {
+                  "$ref": "entity-0031"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false
+            },
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0158",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0159",
+                "_parent": {
+                  "$ref": "erdrel-0158"
+                },
+                "reference": {
+                  "$ref": "entity-0011"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0160",
+                "_parent": {
+                  "$ref": "erdrel-0158"
+                },
+                "reference": {
+                  "$ref": "entity-0043"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false
+            },
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0162",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0163",
+                "_parent": {
+                  "$ref": "erdrel-0162"
+                },
+                "reference": {
+                  "$ref": "entity-0011"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0164",
+                "_parent": {
+                  "$ref": "erdrel-0162"
+                },
+                "reference": {
+                  "$ref": "entity-0049"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false
+            },
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0170",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0171",
+                "_parent": {
+                  "$ref": "erdrel-0170"
+                },
+                "reference": {
+                  "$ref": "entity-0011"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0172",
+                "_parent": {
+                  "$ref": "erdrel-0170"
+                },
+                "reference": {
+                  "$ref": "entity-0062"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false
+            },
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0178",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0179",
+                "_parent": {
+                  "$ref": "erdrel-0178"
+                },
+                "reference": {
+                  "$ref": "entity-0011"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0180",
+                "_parent": {
+                  "$ref": "erdrel-0178"
+                },
+                "reference": {
+                  "$ref": "entity-0069"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false
+            },
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0186",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0187",
+                "_parent": {
+                  "$ref": "erdrel-0186"
+                },
+                "reference": {
+                  "$ref": "entity-0011"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0188",
+                "_parent": {
+                  "$ref": "erdrel-0186"
+                },
+                "reference": {
+                  "$ref": "entity-0075"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false
+            },
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0194",
+              "_parent": {
+                "$ref": "entity-0011"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0195",
+                "_parent": {
+                  "$ref": "erdrel-0194"
+                },
+                "reference": {
+                  "$ref": "entity-0011"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0196",
+                "_parent": {
+                  "$ref": "erdrel-0194"
+                },
+                "reference": {
+                  "$ref": "entity-0089"
+                },
+                "cardinality": "0..1"
+              },
+              "identifying": false
+            }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0019",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "UserProfile",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0020",
+              "_parent": {
+                "$ref": "entity-0019"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0021",
+              "_parent": {
+                "$ref": "entity-0019"
+              },
+              "name": "user_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0022",
+              "_parent": {
+                "$ref": "entity-0019"
+              },
+              "name": "life_situations",
+              "type": "JSON"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0023",
+              "_parent": {
+                "$ref": "entity-0019"
+              },
+              "name": "legal_interests",
+              "type": "JSON"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0024",
+              "_parent": {
+                "$ref": "entity-0019"
+              },
+              "name": "occupation",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0025",
+              "_parent": {
+                "$ref": "entity-0019"
+              },
+              "name": "profile_completed",
+              "type": "BOOLEAN"
+            }
+          ],
+          "ownedElements": []
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0026",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "Wallet",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0027",
+              "_parent": {
+                "$ref": "entity-0026"
+              },
+              "name": "id",
+              "type": "UUID",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0028",
+              "_parent": {
+                "$ref": "entity-0026"
+              },
+              "name": "user_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0029",
+              "_parent": {
+                "$ref": "entity-0026"
+              },
+              "name": "balance",
+              "type": "DECIMAL"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0030",
+              "_parent": {
+                "$ref": "entity-0026"
+              },
+              "name": "currency",
+              "type": "VARCHAR"
+            }
+          ],
+          "ownedElements": []
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0031",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "ChatSession",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0032",
+              "_parent": {
+                "$ref": "entity-0031"
+              },
+              "name": "id",
+              "type": "UUID",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0033",
+              "_parent": {
+                "$ref": "entity-0031"
+              },
+              "name": "user_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0034",
+              "_parent": {
+                "$ref": "entity-0031"
+              },
+              "name": "channel",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0035",
+              "_parent": {
+                "$ref": "entity-0031"
+              },
+              "name": "summary",
+              "type": "TEXT"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0036",
+              "_parent": {
+                "$ref": "entity-0031"
+              },
+              "name": "created_at",
+              "type": "TIMESTAMP"
+            }
+          ],
+          "ownedElements": [
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0154",
+              "_parent": {
+                "$ref": "entity-0031"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0155",
+                "_parent": {
+                  "$ref": "erdrel-0154"
+                },
+                "reference": {
+                  "$ref": "entity-0031"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0156",
+                "_parent": {
+                  "$ref": "erdrel-0154"
+                },
+                "reference": {
+                  "$ref": "entity-0037"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": true
+            },
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0166",
+              "_parent": {
+                "$ref": "entity-0031"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0167",
+                "_parent": {
+                  "$ref": "erdrel-0166"
+                },
+                "reference": {
+                  "$ref": "entity-0031"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0168",
+                "_parent": {
+                  "$ref": "erdrel-0166"
+                },
+                "reference": {
+                  "$ref": "entity-0049"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false
+            }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0037",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "ChatMessage",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0038",
+              "_parent": {
+                "$ref": "entity-0037"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0039",
+              "_parent": {
+                "$ref": "entity-0037"
+              },
+              "name": "session_id",
+              "type": "UUID",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0040",
+              "_parent": {
+                "$ref": "entity-0037"
+              },
+              "name": "role",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0041",
+              "_parent": {
+                "$ref": "entity-0037"
+              },
+              "name": "content",
+              "type": "TEXT"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0042",
+              "_parent": {
+                "$ref": "entity-0037"
+              },
+              "name": "created_at",
+              "type": "TIMESTAMP"
+            }
+          ],
+          "ownedElements": []
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0043",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "Attachment",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0044",
+              "_parent": {
+                "$ref": "entity-0043"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0045",
+              "_parent": {
+                "$ref": "entity-0043"
+              },
+              "name": "uploaded_by_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0046",
+              "_parent": {
+                "$ref": "entity-0043"
+              },
+              "name": "filename",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0047",
+              "_parent": {
+                "$ref": "entity-0043"
+              },
+              "name": "mime_type",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0048",
+              "_parent": {
+                "$ref": "entity-0043"
+              },
+              "name": "status",
+              "type": "VARCHAR"
+            }
+          ],
+          "ownedElements": [
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0182",
+              "_parent": {
+                "$ref": "entity-0043"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0183",
+                "_parent": {
+                  "$ref": "erdrel-0182"
+                },
+                "reference": {
+                  "$ref": "entity-0043"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0184",
+                "_parent": {
+                  "$ref": "erdrel-0182"
+                },
+                "reference": {
+                  "$ref": "entity-0069"
+                },
+                "cardinality": "0..1"
+              },
+              "identifying": false
+            }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0049",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "Case",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0050",
+              "_parent": {
+                "$ref": "entity-0049"
+              },
+              "name": "id",
+              "type": "UUID",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0051",
+              "_parent": {
+                "$ref": "entity-0049"
+              },
+              "name": "user_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0052",
+              "_parent": {
+                "$ref": "entity-0049"
+              },
+              "name": "session_id",
+              "type": "UUID",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0053",
+              "_parent": {
+                "$ref": "entity-0049"
+              },
+              "name": "urgency",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0054",
+              "_parent": {
+                "$ref": "entity-0049"
+              },
+              "name": "budget",
+              "type": "DECIMAL"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0055",
+              "_parent": {
+                "$ref": "entity-0049"
+              },
+              "name": "status",
+              "type": "VARCHAR"
+            }
+          ],
+          "ownedElements": []
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0056",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "DocumentTemplate",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0057",
+              "_parent": {
+                "$ref": "entity-0056"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0058",
+              "_parent": {
+                "$ref": "entity-0056"
+              },
+              "name": "document_type",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0059",
+              "_parent": {
+                "$ref": "entity-0056"
+              },
+              "name": "name",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0060",
+              "_parent": {
+                "$ref": "entity-0056"
+              },
+              "name": "estimated_price_lex",
+              "type": "DECIMAL"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0061",
+              "_parent": {
+                "$ref": "entity-0056"
+              },
+              "name": "is_premium",
+              "type": "BOOLEAN"
+            }
+          ],
+          "ownedElements": [
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0174",
+              "_parent": {
+                "$ref": "entity-0056"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0175",
+                "_parent": {
+                  "$ref": "erdrel-0174"
+                },
+                "reference": {
+                  "$ref": "entity-0056"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0176",
+                "_parent": {
+                  "$ref": "erdrel-0174"
+                },
+                "reference": {
+                  "$ref": "entity-0062"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false
+            }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0062",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "DocumentGeneration",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0063",
+              "_parent": {
+                "$ref": "entity-0062"
+              },
+              "name": "id",
+              "type": "UUID",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0064",
+              "_parent": {
+                "$ref": "entity-0062"
+              },
+              "name": "user_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0065",
+              "_parent": {
+                "$ref": "entity-0062"
+              },
+              "name": "template_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0066",
+              "_parent": {
+                "$ref": "entity-0062"
+              },
+              "name": "status",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0067",
+              "_parent": {
+                "$ref": "entity-0062"
+              },
+              "name": "s3_key",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0068",
+              "_parent": {
+                "$ref": "entity-0062"
+              },
+              "name": "created_at",
+              "type": "TIMESTAMP"
+            }
+          ],
+          "ownedElements": []
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0069",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "DocumentAnalysis",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0070",
+              "_parent": {
+                "$ref": "entity-0069"
+              },
+              "name": "id",
+              "type": "UUID",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0071",
+              "_parent": {
+                "$ref": "entity-0069"
+              },
+              "name": "user_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0072",
+              "_parent": {
+                "$ref": "entity-0069"
+              },
+              "name": "attachment_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0073",
+              "_parent": {
+                "$ref": "entity-0069"
+              },
+              "name": "infringed",
+              "type": "BOOLEAN"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0074",
+              "_parent": {
+                "$ref": "entity-0069"
+              },
+              "name": "status",
+              "type": "VARCHAR"
+            }
+          ],
+          "ownedElements": []
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0075",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "Voice",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0076",
+              "_parent": {
+                "$ref": "entity-0075"
+              },
+              "name": "id",
+              "type": "UUID",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0077",
+              "_parent": {
+                "$ref": "entity-0075"
+              },
+              "name": "uploaded_by_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0078",
+              "_parent": {
+                "$ref": "entity-0075"
+              },
+              "name": "name",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0079",
+              "_parent": {
+                "$ref": "entity-0075"
+              },
+              "name": "language",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0080",
+              "_parent": {
+                "$ref": "entity-0075"
+              },
+              "name": "is_public",
+              "type": "BOOLEAN"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0081",
+              "_parent": {
+                "$ref": "entity-0075"
+              },
+              "name": "status",
+              "type": "VARCHAR"
+            }
+          ],
+          "ownedElements": []
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0082",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "SubscriptionPlan",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0083",
+              "_parent": {
+                "$ref": "entity-0082"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0084",
+              "_parent": {
+                "$ref": "entity-0082"
+              },
+              "name": "country_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0085",
+              "_parent": {
+                "$ref": "entity-0082"
+              },
+              "name": "name",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0086",
+              "_parent": {
+                "$ref": "entity-0082"
+              },
+              "name": "price_usd",
+              "type": "DECIMAL"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0087",
+              "_parent": {
+                "$ref": "entity-0082"
+              },
+              "name": "period_days",
+              "type": "INTEGER"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0088",
+              "_parent": {
+                "$ref": "entity-0082"
+              },
+              "name": "lex_grant",
+              "type": "DECIMAL"
+            }
+          ],
+          "ownedElements": [
+            {
+              "_type": "ERDRelationship",
+              "_id": "erdrel-0198",
+              "_parent": {
+                "$ref": "entity-0082"
+              },
+              "end1": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0199",
+                "_parent": {
+                  "$ref": "erdrel-0198"
+                },
+                "reference": {
+                  "$ref": "entity-0082"
+                },
+                "cardinality": "1"
+              },
+              "end2": {
+                "_type": "ERDRelationshipEnd",
+                "_id": "relend-0200",
+                "_parent": {
+                  "$ref": "erdrel-0198"
+                },
+                "reference": {
+                  "$ref": "entity-0089"
+                },
+                "cardinality": "0..*"
+              },
+              "identifying": false
+            }
+          ]
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0089",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "UserSubscription",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0090",
+              "_parent": {
+                "$ref": "entity-0089"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0091",
+              "_parent": {
+                "$ref": "entity-0089"
+              },
+              "name": "user_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0092",
+              "_parent": {
+                "$ref": "entity-0089"
+              },
+              "name": "plan_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0093",
+              "_parent": {
+                "$ref": "entity-0089"
+              },
+              "name": "status",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0094",
+              "_parent": {
+                "$ref": "entity-0089"
+              },
+              "name": "expires_at",
+              "type": "TIMESTAMP"
+            }
+          ],
+          "ownedElements": []
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0095",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "Package",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0096",
+              "_parent": {
+                "$ref": "entity-0095"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0097",
+              "_parent": {
+                "$ref": "entity-0095"
+              },
+              "name": "country_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0098",
+              "_parent": {
+                "$ref": "entity-0095"
+              },
+              "name": "name",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0099",
+              "_parent": {
+                "$ref": "entity-0095"
+              },
+              "name": "price_usd",
+              "type": "DECIMAL"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0100",
+              "_parent": {
+                "$ref": "entity-0095"
+              },
+              "name": "lex",
+              "type": "DECIMAL"
+            }
+          ],
+          "ownedElements": []
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0101",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "LegalDocument",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0102",
+              "_parent": {
+                "$ref": "entity-0101"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0103",
+              "_parent": {
+                "$ref": "entity-0101"
+              },
+              "name": "country_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0104",
+              "_parent": {
+                "$ref": "entity-0101"
+              },
+              "name": "title",
+              "type": "VARCHAR"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0105",
+              "_parent": {
+                "$ref": "entity-0101"
+              },
+              "name": "jurisdiction_scope",
+              "type": "VARCHAR"
+            }
+          ],
+          "ownedElements": []
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0106",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "DYKFact",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0107",
+              "_parent": {
+                "$ref": "entity-0106"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0108",
+              "_parent": {
+                "$ref": "entity-0106"
+              },
+              "name": "country_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0109",
+              "_parent": {
+                "$ref": "entity-0106"
+              },
+              "name": "text_en",
+              "type": "TEXT"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0110",
+              "_parent": {
+                "$ref": "entity-0106"
+              },
+              "name": "text_fr",
+              "type": "TEXT"
+            }
+          ],
+          "ownedElements": []
+        },
+        {
+          "_type": "ERDEntity",
+          "_id": "entity-0111",
+          "_parent": {
+            "$ref": "datamodel-0002"
+          },
+          "name": "ConversationStarter",
+          "columns": [
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0112",
+              "_parent": {
+                "$ref": "entity-0111"
+              },
+              "name": "id",
+              "type": "INTEGER",
+              "primaryKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0113",
+              "_parent": {
+                "$ref": "entity-0111"
+              },
+              "name": "country_id",
+              "type": "INTEGER",
+              "foreignKey": true
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0114",
+              "_parent": {
+                "$ref": "entity-0111"
+              },
+              "name": "text_en",
+              "type": "TEXT"
+            },
+            {
+              "_type": "ERDColumn",
+              "_id": "col-0115",
+              "_parent": {
+                "$ref": "entity-0111"
+              },
+              "name": "text_fr",
+              "type": "TEXT"
+            }
+          ],
+          "ownedElements": []
+        }
+      ]
+    }
+  ]
+}

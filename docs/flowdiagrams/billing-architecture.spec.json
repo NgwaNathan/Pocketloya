@@ -1,0 +1,26 @@
+{
+  "title": "Billing Architecture (reserve -> reconcile)",
+  "nodes": [
+    { "id": "begin",     "type": "start",    "text": "AI request begins\n(with idempotency key)",                  "x": 300, "y": 40 },
+    { "id": "estimate",  "type": "process",  "text": "Estimate request cost\n(sector, tier, expected tokens + buffer)", "x": 280, "y": 150 },
+    { "id": "check",     "type": "decision", "text": "Wallet balance\nsufficient?",                                 "x": 300, "y": 270 },
+    { "id": "reject",    "type": "end",      "text": "Reject request\n(insufficient credit)",                       "x": 600, "y": 288 },
+    { "id": "reserve",   "type": "process",  "text": "Reserve (debit) the\nestimated LEX from the wallet",          "x": 280, "y": 420 },
+    { "id": "execute",   "type": "process",  "text": "Run the AI operation\n(provider returns actual tokens)",       "x": 280, "y": 530 },
+    { "id": "compute",   "type": "process",  "text": "Compute final LEX\nfrom the actual usage",                     "x": 280, "y": 640 },
+    { "id": "record",    "type": "store",    "text": "Record immutable\nLexUsage entry",                            "x": 325, "y": 750 },
+    { "id": "reconcile", "type": "process",  "text": "Refund unused reserved\nLEX to the wallet",                    "x": 280, "y": 870 },
+    { "id": "done",      "type": "end",      "text": "Return the result\nto the user",                              "x": 300, "y": 980 }
+  ],
+  "edges": [
+    { "from": "begin",    "to": "estimate" },
+    { "from": "estimate", "to": "check" },
+    { "from": "check",    "to": "reject",  "label": "No" },
+    { "from": "check",    "to": "reserve", "label": "Yes" },
+    { "from": "reserve",  "to": "execute" },
+    { "from": "execute",  "to": "compute" },
+    { "from": "compute",  "to": "record" },
+    { "from": "record",   "to": "reconcile" },
+    { "from": "reconcile","to": "done" }
+  ]
+}

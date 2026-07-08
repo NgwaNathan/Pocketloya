@@ -1,0 +1,153 @@
+========================================
+ POKET LOYA — READER TEST COMMANDS
+========================================
+
+Run all commands from the project root:
+  /Users/user/Documents/web-developement/finalyear_project/poket-loya-backend/
+
+----------------------------------------
+1. LABOUR CODE READER
+----------------------------------------
+
+python3 - <<'EOF'
+import sys
+sys.path.insert(0, '.')
+
+from ai_app.ingestion.labour_reader import LabourCodeReader
+
+reader = LabourCodeReader('ai_app/data/raw/cameroon_labour_code.pdf')
+data = reader.read()
+
+def fmt(num, title):
+    if num and title:
+        return f"{num} - {title}"
+    return title or num or 'None'
+
+print(f'Entries found: {len(data["entries"])}')
+print()
+for entry in data['entries'][:4]:
+    print('Section :', entry['section_number'])
+    print('Part    :', fmt(entry['part_number'],    entry['part_title']))
+    print('Chapter :', fmt(entry['chapter_number'], entry['chapter_title']))
+    print('Text    :', entry['text'][:120])
+    print()
+EOF
+
+----------------------------------------
+2. OHADA READER
+----------------------------------------
+
+python3 - <<'EOF'
+import sys
+sys.path.insert(0, '.')
+
+from ai_app.ingestion.ohada_reader import OHADAReader
+
+reader = OHADAReader('ai_app/data/raw/jo-ohada-se-nov2016-official-translation.pdf')
+data = reader.read()
+
+def fmt(num, title):
+    if num and title:
+        return f"{num} - {title}"
+    return title or num or 'None'
+
+print(f'Entries found: {len(data["entries"])}')
+print()
+for entry in data['entries'][:4]:
+    print('Instrument:', entry['instrument_title'])
+    print('Book      :', fmt(entry['book_number'],    entry['book_title']))
+    print('Part      :', fmt(entry['part_number'],    entry['part_title']))
+    print('Title     :', fmt(entry['title_number'],   entry['title_title']))
+    print('Chapter   :', fmt(entry['chapter_number'], entry['chapter_title']))
+    print('Section   :', fmt(entry['section_number'], entry['section_title']))
+    print('Article   :', entry['article_number'])
+    print('Text      :', entry['text'][:120])
+    print()
+EOF
+
+----------------------------------------
+2b. OHADA READER — LEVEL COVERAGE DIAGNOSTIC
+----------------------------------------
+
+python3 - <<'EOF'
+import sys
+sys.path.insert(0, '.')
+
+from ai_app.ingestion.ohada_reader import OHADAReader
+
+reader = OHADAReader('ai_app/data/raw/jo-ohada-se-nov2016-official-translation.pdf')
+data = reader.read()
+entries = data['entries']
+
+def fmt(num, title):
+    if num and title: return f"{num} - {title}"
+    return title or num or None
+
+LEVELS = ['instrument', 'book', 'part', 'title', 'subtitle', 'chapter', 'section', 'subsection', 'paragraph']
+
+print(f'Total entries: {len(entries)}')
+print()
+
+print('=== LEVEL COVERAGE ===')
+for lvl in LEVELS:
+    count = sum(1 for e in entries if e.get(f'{lvl}_number') or e.get(f'{lvl}_title'))
+    print(f'  {lvl:<12}: {count:>5} entries ({count*100//len(entries)}%)')
+print()
+
+# Sample entries for each rare level to confirm correct resolution
+for lvl in ('subtitle', 'subsection', 'paragraph'):
+    samples = [e for e in entries if e.get(f'{lvl}_number') or e.get(f'{lvl}_title')]
+    print(f'=== ENTRIES WITH {lvl.upper()} ({len(samples)} total) ===')
+    if not samples:
+        print('  none found in document')
+    else:
+        for entry in samples[:2]:
+            print(f'  Instrument : {entry["instrument_title"]}')
+            for l in LEVELS[1:]:
+                val = fmt(entry.get(f'{l}_number'), entry.get(f'{l}_title'))
+                if val:
+                    print(f'  {l.capitalize():<11}: {val}')
+            print(f'  Article    : {entry["article_number"]}')
+            print(f'  Text       : {entry["text"][:80]}')
+            print()
+EOF
+
+----------------------------------------
+3. PENAL CODE READER  (uses OCR — takes ~3 min)
+----------------------------------------
+
+python3 - <<'EOF'
+import sys
+sys.path.insert(0, '.')
+
+from ai_app.ingestion.penal_reader import PenalCodeReader
+
+def fmt(num, title):
+    if num and title:
+        return f"{num} - {title}"
+    return title or num or 'None'
+
+print("Running OCR on 139 pages, please wait...")
+reader = PenalCodeReader("ai_app/data/raw/cameroon_penal_code .pdf")
+data = reader.read()
+
+print(f'Entries found: {len(data["entries"])}')
+print(f'Law number  : {data["law_number"]}')
+print()
+for entry in data['entries'][:4]:
+    print('Part    :', fmt(entry['part_number'],    entry['part_title']))
+    print('Book    :', fmt(entry['book_number'],    entry['book_title']))
+    print('Chapter :', fmt(entry['chapter_number'], entry['chapter_title']))
+    print('Division:', fmt(entry['division_number'], entry['division_title']))
+    print('Section :', entry['section_number'], '|', entry['section_title'] or '—')
+    print('Text    :', entry['text'][:120])
+    print()
+EOF
+
+----------------------------------------
+EXPECTED RESULTS
+----------------------------------------
+
+Labour Code : ~176 entries
+OHADA       : ~2092 entries  (22 instruments)
+Penal Code  : ~395 entries   (OCR, Law No. 2016/007)

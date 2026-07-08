@@ -1,0 +1,119 @@
+{
+  "expo": {
+    "name": "PocketLoya",
+    "slug": "pocketloya",
+    "scheme": "pocketloya",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A1929"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.pocketloya.app",
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "entitlements": {
+        "aps-environment": "development"
+      },
+      "infoPlist": {
+        "NSCameraUsageDescription": "PocketLoya uses the camera to capture scenes for legal analysis.",
+        "NSMicrophoneUsageDescription": "PocketLoya uses the microphone for voice questions and AI calls.",
+        "NSPhotoLibraryUsageDescription": "PocketLoya uses your photo library to attach images to questions.",
+        "UIBackgroundModes": [
+          "remote-notification"
+        ],
+        "CFBundleSpokenName": "Pocket Loya",
+        "INAlternativeAppNames": [
+          { "INAlternativeAppName": "Pocket Lawyer" }
+        ]
+      },
+      "appleTeamId": "N3PTC792RZ"
+    },
+    "android": {
+      "package": "com.pocketloya.app",
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0A1929"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-localization",
+      "expo-secure-store",
+      "expo-font",
+      "@react-native-firebase/app",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "PocketLoya uses the camera to capture scenes for legal analysis."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "PocketLoya needs access to your photos to attach images to questions."
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "PocketLoya uses the microphone to record voice questions."
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-iap",
+      [
+        "expo-share-intent",
+        {
+          "iosActivationRules": {
+            "NSExtensionActivationSupportsText": true,
+            "NSExtensionActivationSupportsWebURLWithMaxCount": 1,
+            "NSExtensionActivationSupportsWebPageWithMaxCount": 1,
+            "NSExtensionActivationSupportsImageWithMaxCount": 1,
+            "NSExtensionActivationSupportsFileWithMaxCount": 1
+          },
+          "androidIntentFilters": ["text/*", "image/*", "application/pdf"],
+          "iosAppGroupIdentifier": "group.com.kunshort.pocketloya"
+        }
+      ],
+      "./plugins/withShareExtensionQueriesSchemes",
+      "./plugins/withSiriAppIntents",
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "extraPods": [
+              { "name": "GoogleUtilities", "modular_headers": true },
+              { "name": "FirebaseCore", "modular_headers": true },
+              { "name": "FirebaseCoreInternal", "modular_headers": true },
+              { "name": "FirebaseInstallations", "modular_headers": true },
+              { "name": "FirebaseMessaging", "modular_headers": true }
+            ]
+          }
+        }
+      ],
+      "@react-native-firebase/messaging"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

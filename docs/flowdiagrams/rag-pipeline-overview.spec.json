@@ -1,0 +1,18 @@
+{
+  "title": "RAG Pipeline - Overview",
+  "nodes": [
+    { "id": "docs",    "type": "start",   "text": "Raw legal documents\n(Labour Code, Penal Code, OHADA, ...)", "x": 70,  "y": 60 },
+    { "id": "ingest",  "type": "process", "text": "Phase 1 - Document Ingestion\nclean, structure, chunk & embed",   "x": 80,  "y": 190 },
+    { "id": "qdrant",  "type": "store",   "text": "Qdrant\nvector store",                                          "x": 130, "y": 320 },
+    { "id": "user",    "type": "start",   "text": "User asks a\nlegal question",                                    "x": 470, "y": 60 },
+    { "id": "qa",      "type": "process", "text": "Phase 2 - Question Answering\nretrieve relevant law & generate answer", "x": 450, "y": 190 },
+    { "id": "answer",  "type": "end",     "text": "Grounded answer\nwith citations",                                "x": 470, "y": 320 }
+  ],
+  "edges": [
+    { "from": "docs",   "to": "ingest" },
+    { "from": "ingest", "to": "qdrant" },
+    { "from": "user",   "to": "qa" },
+    { "from": "qdrant", "to": "qa",     "label": "retrieve" },
+    { "from": "qa",     "to": "answer" }
+  ]
+}

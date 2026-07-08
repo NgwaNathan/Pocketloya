@@ -1,0 +1,8 @@
+{
+  "expo.jsEngine": "hermes",
+  "EX_DEV_CLIENT_NETWORK_INSPECTOR": "true",
+  "newArchEnabled": "true",
+  "ios.forceStaticLinking": "[]",
+  "apple.extraPods": "[{\"name\":\"GoogleUtilities\",\"modular_headers\":true},{\"name\":\"FirebaseCore\",\"modular_headers\":true},{\"name\":\"FirebaseCoreInternal\",\"modular_headers\":true},{\"name\":\"FirebaseInstallations\",\"modular_headers\":true},{\"name\":\"FirebaseMessaging\",\"modular_headers\":true}]",
+  "apple.privacyManifestAggregationEnabled": "true"
+}

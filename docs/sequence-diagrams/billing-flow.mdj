@@ -1,0 +1,697 @@
+{
+  "_type": "Project",
+  "_id": "project-0001",
+  "name": "PocketLoya",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "model-0002",
+      "_parent": {
+        "$ref": "project-0001"
+      },
+      "name": "Model",
+      "ownedElements": [
+        {
+          "_type": "UMLCollaboration",
+          "_id": "collab-0003",
+          "_parent": {
+            "$ref": "model-0002"
+          },
+          "name": "PocketLoya",
+          "ownedElements": [
+            {
+              "_type": "UMLInteraction",
+              "_id": "interaction-0004",
+              "_parent": {
+                "$ref": "collab-0003"
+              },
+              "name": "Billing Flow",
+              "participants": [
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "lifeline-0006",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "User"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "lifeline-0008",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "Backend (ChatConsumer)"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "lifeline-0010",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "BillingService"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "lifeline-0012",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "Wallet"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "lifeline-0014",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "AI Provider"
+                },
+                {
+                  "_type": "UMLLifeline",
+                  "_id": "lifeline-0016",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "Ledger (LexUsage)"
+                }
+              ],
+              "messages": [
+                {
+                  "_type": "UMLMessage",
+                  "_id": "message-0018",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "ask(question, idempotency_key)",
+                  "messageSort": "synchCall",
+                  "source": {
+                    "$ref": "lifeline-0006"
+                  },
+                  "target": {
+                    "$ref": "lifeline-0008"
+                  }
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "message-0020",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "begin_request()",
+                  "messageSort": "synchCall",
+                  "source": {
+                    "$ref": "lifeline-0008"
+                  },
+                  "target": {
+                    "$ref": "lifeline-0010"
+                  }
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "message-0022",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "estimate_request_cost()",
+                  "messageSort": "synchCall",
+                  "source": {
+                    "$ref": "lifeline-0010"
+                  },
+                  "target": {
+                    "$ref": "lifeline-0010"
+                  }
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "message-0024",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "reserve / debit(estimated LEX)",
+                  "messageSort": "synchCall",
+                  "source": {
+                    "$ref": "lifeline-0010"
+                  },
+                  "target": {
+                    "$ref": "lifeline-0012"
+                  }
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "message-0026",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "reservation held",
+                  "messageSort": "reply",
+                  "source": {
+                    "$ref": "lifeline-0012"
+                  },
+                  "target": {
+                    "$ref": "lifeline-0010"
+                  }
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "message-0028",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "reservation",
+                  "messageSort": "reply",
+                  "source": {
+                    "$ref": "lifeline-0010"
+                  },
+                  "target": {
+                    "$ref": "lifeline-0008"
+                  }
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "message-0030",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "generate answer(prompt)",
+                  "messageSort": "synchCall",
+                  "source": {
+                    "$ref": "lifeline-0008"
+                  },
+                  "target": {
+                    "$ref": "lifeline-0014"
+                  }
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "message-0032",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "answer + token usage",
+                  "messageSort": "reply",
+                  "source": {
+                    "$ref": "lifeline-0014"
+                  },
+                  "target": {
+                    "$ref": "lifeline-0008"
+                  }
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "message-0034",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "complete_stage(actual tokens)",
+                  "messageSort": "synchCall",
+                  "source": {
+                    "$ref": "lifeline-0008"
+                  },
+                  "target": {
+                    "$ref": "lifeline-0010"
+                  }
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "message-0036",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "compute_lex()",
+                  "messageSort": "synchCall",
+                  "source": {
+                    "$ref": "lifeline-0010"
+                  },
+                  "target": {
+                    "$ref": "lifeline-0010"
+                  }
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "message-0038",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "record LexUsage",
+                  "messageSort": "createMessage",
+                  "source": {
+                    "$ref": "lifeline-0010"
+                  },
+                  "target": {
+                    "$ref": "lifeline-0016"
+                  }
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "message-0040",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "reconcile_request()",
+                  "messageSort": "synchCall",
+                  "source": {
+                    "$ref": "lifeline-0008"
+                  },
+                  "target": {
+                    "$ref": "lifeline-0010"
+                  }
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "message-0042",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "refund(unused LEX)",
+                  "messageSort": "synchCall",
+                  "source": {
+                    "$ref": "lifeline-0010"
+                  },
+                  "target": {
+                    "$ref": "lifeline-0012"
+                  }
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "message-0044",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "ok",
+                  "messageSort": "reply",
+                  "source": {
+                    "$ref": "lifeline-0012"
+                  },
+                  "target": {
+                    "$ref": "lifeline-0010"
+                  }
+                },
+                {
+                  "_type": "UMLMessage",
+                  "_id": "message-0046",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "answer",
+                  "messageSort": "reply",
+                  "source": {
+                    "$ref": "lifeline-0008"
+                  },
+                  "target": {
+                    "$ref": "lifeline-0006"
+                  }
+                }
+              ],
+              "ownedElements": [
+                {
+                  "_type": "UMLSequenceDiagram",
+                  "_id": "diagram-0005",
+                  "_parent": {
+                    "$ref": "interaction-0004"
+                  },
+                  "name": "Billing Flow",
+                  "defaultDiagram": true,
+                  "ownedViews": [
+                    {
+                      "_type": "UMLSeqLifelineView",
+                      "_id": "llview-0007",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "lifeline-0006"
+                      },
+                      "fontColor": "#000000",
+                      "fillColor": "#ffffff",
+                      "lineColor": "#000000",
+                      "left": 60,
+                      "top": 40,
+                      "width": 120,
+                      "height": 845
+                    },
+                    {
+                      "_type": "UMLSeqLifelineView",
+                      "_id": "llview-0009",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "lifeline-0008"
+                      },
+                      "fontColor": "#000000",
+                      "fillColor": "#ffffff",
+                      "lineColor": "#000000",
+                      "left": 260,
+                      "top": 40,
+                      "width": 120,
+                      "height": 845
+                    },
+                    {
+                      "_type": "UMLSeqLifelineView",
+                      "_id": "llview-0011",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "lifeline-0010"
+                      },
+                      "fontColor": "#000000",
+                      "fillColor": "#ffffff",
+                      "lineColor": "#000000",
+                      "left": 460,
+                      "top": 40,
+                      "width": 120,
+                      "height": 845
+                    },
+                    {
+                      "_type": "UMLSeqLifelineView",
+                      "_id": "llview-0013",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "lifeline-0012"
+                      },
+                      "fontColor": "#000000",
+                      "fillColor": "#ffffff",
+                      "lineColor": "#000000",
+                      "left": 660,
+                      "top": 40,
+                      "width": 120,
+                      "height": 845
+                    },
+                    {
+                      "_type": "UMLSeqLifelineView",
+                      "_id": "llview-0015",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "lifeline-0014"
+                      },
+                      "fontColor": "#000000",
+                      "fillColor": "#ffffff",
+                      "lineColor": "#000000",
+                      "left": 860,
+                      "top": 40,
+                      "width": 120,
+                      "height": 845
+                    },
+                    {
+                      "_type": "UMLSeqLifelineView",
+                      "_id": "llview-0017",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "lifeline-0016"
+                      },
+                      "fontColor": "#000000",
+                      "fillColor": "#ffffff",
+                      "lineColor": "#000000",
+                      "left": 1060,
+                      "top": 40,
+                      "width": 120,
+                      "height": 845
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "msgview-0019",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "message-0018"
+                      },
+                      "lineColor": "#000000",
+                      "tail": {
+                        "$ref": "llview-0007"
+                      },
+                      "head": {
+                        "$ref": "llview-0009"
+                      },
+                      "points": "120:130;320:130"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "msgview-0021",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "message-0020"
+                      },
+                      "lineColor": "#000000",
+                      "tail": {
+                        "$ref": "llview-0009"
+                      },
+                      "head": {
+                        "$ref": "llview-0011"
+                      },
+                      "points": "320:175;520:175"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "msgview-0023",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "message-0022"
+                      },
+                      "lineColor": "#000000",
+                      "tail": {
+                        "$ref": "llview-0011"
+                      },
+                      "head": {
+                        "$ref": "llview-0011"
+                      },
+                      "points": "520:220;570:220;570:238;520:238"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "msgview-0025",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "message-0024"
+                      },
+                      "lineColor": "#000000",
+                      "tail": {
+                        "$ref": "llview-0011"
+                      },
+                      "head": {
+                        "$ref": "llview-0013"
+                      },
+                      "points": "520:265;720:265"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "msgview-0027",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "message-0026"
+                      },
+                      "lineColor": "#000000",
+                      "tail": {
+                        "$ref": "llview-0013"
+                      },
+                      "head": {
+                        "$ref": "llview-0011"
+                      },
+                      "points": "720:310;520:310"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "msgview-0029",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "message-0028"
+                      },
+                      "lineColor": "#000000",
+                      "tail": {
+                        "$ref": "llview-0011"
+                      },
+                      "head": {
+                        "$ref": "llview-0009"
+                      },
+                      "points": "520:355;320:355"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "msgview-0031",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "message-0030"
+                      },
+                      "lineColor": "#000000",
+                      "tail": {
+                        "$ref": "llview-0009"
+                      },
+                      "head": {
+                        "$ref": "llview-0015"
+                      },
+                      "points": "320:400;920:400"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "msgview-0033",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "message-0032"
+                      },
+                      "lineColor": "#000000",
+                      "tail": {
+                        "$ref": "llview-0015"
+                      },
+                      "head": {
+                        "$ref": "llview-0009"
+                      },
+                      "points": "920:445;320:445"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "msgview-0035",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "message-0034"
+                      },
+                      "lineColor": "#000000",
+                      "tail": {
+                        "$ref": "llview-0009"
+                      },
+                      "head": {
+                        "$ref": "llview-0011"
+                      },
+                      "points": "320:490;520:490"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "msgview-0037",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "message-0036"
+                      },
+                      "lineColor": "#000000",
+                      "tail": {
+                        "$ref": "llview-0011"
+                      },
+                      "head": {
+                        "$ref": "llview-0011"
+                      },
+                      "points": "520:535;570:535;570:553;520:553"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "msgview-0039",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "message-0038"
+                      },
+                      "lineColor": "#000000",
+                      "tail": {
+                        "$ref": "llview-0011"
+                      },
+                      "head": {
+                        "$ref": "llview-0017"
+                      },
+                      "points": "520:580;1120:580"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "msgview-0041",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "message-0040"
+                      },
+                      "lineColor": "#000000",
+                      "tail": {
+                        "$ref": "llview-0009"
+                      },
+                      "head": {
+                        "$ref": "llview-0011"
+                      },
+                      "points": "320:625;520:625"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "msgview-0043",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "message-0042"
+                      },
+                      "lineColor": "#000000",
+                      "tail": {
+                        "$ref": "llview-0011"
+                      },
+                      "head": {
+                        "$ref": "llview-0013"
+                      },
+                      "points": "520:670;720:670"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "msgview-0045",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "message-0044"
+                      },
+                      "lineColor": "#000000",
+                      "tail": {
+                        "$ref": "llview-0013"
+                      },
+                      "head": {
+                        "$ref": "llview-0011"
+                      },
+                      "points": "720:715;520:715"
+                    },
+                    {
+                      "_type": "UMLSeqMessageView",
+                      "_id": "msgview-0047",
+                      "_parent": {
+                        "$ref": "diagram-0005"
+                      },
+                      "model": {
+                        "$ref": "message-0046"
+                      },
+                      "lineColor": "#000000",
+                      "tail": {
+                        "$ref": "llview-0009"
+                      },
+                      "head": {
+                        "$ref": "llview-0007"
+                      },
+                      "points": "320:760;120:760"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Conversation Memory Architecture",
+  "nodes": [
+    { "id": "ask",      "type": "start",    "text": "User asks a question\n(may be a short follow-up)",                     "x": 300, "y": 40 },
+    { "id": "fetch",    "type": "process",  "text": "Fetch recent messages + session\nsummary from the chat session",       "x": 280, "y": 150 },
+    { "id": "rewrite",  "type": "process",  "text": "Rewrite into a self-contained legal\nsearch query (lightweight LLM)",   "x": 280, "y": 270 },
+    { "id": "closing",  "type": "decision", "text": "Closing message?\n(thanks / that's all)",                              "x": 300, "y": 390 },
+    { "id": "close",    "type": "end",      "text": "Return a closing reply\n(no retrieval, no citations)",                 "x": 600, "y": 408 },
+    { "id": "embed",    "type": "process",  "text": "Embed the\nrewritten query",                                           "x": 290, "y": 540 },
+    { "id": "retrieve", "type": "process",  "text": "Retrieve relevant\nchunks from Qdrant",                                "x": 290, "y": 650 },
+    { "id": "generate", "type": "process",  "text": "Generate the\nanswer",                                                 "x": 290, "y": 760 },
+    { "id": "store",    "type": "process",  "text": "Save exchange + update\nthe session summary",                          "x": 290, "y": 870 },
+    { "id": "answer",   "type": "end",      "text": "Return the answer\nto the user",                                       "x": 300, "y": 980 }
+  ],
+  "edges": [
+    { "from": "ask",      "to": "fetch" },
+    { "from": "fetch",    "to": "rewrite" },
+    { "from": "rewrite",  "to": "closing" },
+    { "from": "closing",  "to": "close",    "label": "Yes" },
+    { "from": "closing",  "to": "embed",    "label": "No" },
+    { "from": "embed",    "to": "retrieve" },
+    { "from": "retrieve", "to": "generate" },
+    { "from": "generate", "to": "store" },
+    { "from": "store",    "to": "answer" }
+  ]
+}

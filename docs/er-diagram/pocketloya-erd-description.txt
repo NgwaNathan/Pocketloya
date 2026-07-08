@@ -1,0 +1,41 @@
+4.x Entity Relationship Diagram Description
+
+The Entity Relationship Diagram models the core conceptual data structure of
+PocketLoya using Chen notation: entities are drawn as rectangles, attributes as
+ovals (the key attribute underlined, a multivalued attribute as a double oval),
+relationships as diamonds, weak entities as double rectangles, and identifying
+relationships as double diamonds. Cardinality (1, N) is shown on the links.
+
+Entities
+
+Strong entities (each has a key attribute that uniquely identifies it):
+- User - the registered citizen (key: id; phone_number, name, language_preference).
+- Wallet - the user's LEX credit balance (key: id; balance, currency).
+- ChatSession - a conversation (key: id; channel, summary).
+- Case - a legal matter saved from a chat (key: id; urgency, budget, status).
+- DocumentTemplate - a legal-document template (key: id; document_type, name).
+- DocumentGeneration - a generated document (key: id; status, created_at).
+
+Weak entities (cannot be identified on their own; depend on a strong entity
+through an identifying relationship, shown as double rectangles / double
+diamonds):
+- UserProfile - the user's "about me" data (occupation, and the multivalued
+  attributes life_situations and legal_interests); identified through the User.
+- ChatMessage - a single message (role, content, created_at); identified through
+  its ChatSession.
+
+Relationships and cardinality
+
+- has (identifying) : a User has one UserProfile (1 : 1).
+- owns              : a User owns one Wallet (1 : 1).
+- starts            : a User starts many ChatSessions (1 : N).
+- contains (identifying) : a ChatSession contains many ChatMessages (1 : N).
+- raises            : a User raises many Cases (1 : N).
+- saved as          : a ChatSession may be saved as many Cases (1 : N).
+- requests          : a User requests many DocumentGenerations (1 : N).
+- used in           : a DocumentTemplate is used in many DocumentGenerations (1 : N).
+
+The diagram shows the core of the system; the same model extends to the
+remaining tables (countries, subscription plans and packages, voices, legal
+documents, daily facts and conversation starters), which follow the same
+one-to-many pattern from the User and SupportedCountry entities.

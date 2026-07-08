@@ -1,0 +1,23 @@
+{
+  "title": "Caching - Level 2: Semantic Response Caching",
+  "nodes": [
+    { "id": "ask",     "type": "start",    "text": "User question is\nrewritten and embedded",                       "x": 300, "y": 40 },
+    { "id": "search",  "type": "process",  "text": "Search this country's\nresponse cache (Qdrant)",                  "x": 290, "y": 150 },
+    { "id": "score",   "type": "decision", "text": "Similarity score\nhigh enough?",                                  "x": 300, "y": 270 },
+    { "id": "reuse",   "type": "process",  "text": "Reuse the stored answer\n(translate if language differs)",        "x": 600, "y": 288 },
+    { "id": "rag",     "type": "process",  "text": "Run full RAG\n(retrieve from Qdrant + LLM)",                      "x": 290, "y": 420 },
+    { "id": "store",   "type": "process",  "text": "Store answer + embedding in\nthe country response cache",         "x": 290, "y": 530 },
+    { "id": "bill",    "type": "process",  "text": "Charge LEX\n(record usage)",                                      "x": 290, "y": 640 },
+    { "id": "answer",  "type": "end",      "text": "Return the answer\nto the user",                                  "x": 300, "y": 750 }
+  ],
+  "edges": [
+    { "from": "ask",    "to": "search" },
+    { "from": "search", "to": "score" },
+    { "from": "score",  "to": "reuse", "label": "Yes (hit)" },
+    { "from": "score",  "to": "rag",   "label": "No (miss)" },
+    { "from": "rag",    "to": "store" },
+    { "from": "store",  "to": "bill" },
+    { "from": "reuse",  "to": "bill" },
+    { "from": "bill",   "to": "answer" }
+  ]
+}

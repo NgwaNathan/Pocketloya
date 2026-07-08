@@ -1,0 +1,42 @@
+4.2.1 Use Case Diagram Description
+
+The use case diagram models the interactions between the actors and the
+PocketLoya system.
+
+Actors
+
+Primary actors (initiate use cases):
+- Citizen/User: uses the mobile application for legal help and payments.
+- Administrator: staff member who manages the platform's content and configuration.
+
+Supporting / system actors (take part when a use case invokes them):
+- AI Assistant «system»: processes questions, retrieves legal context, and generates responses.
+- Payment Provider «system»: external mobile-money service that processes payments.
+- Lawyer / Legal Professional: optional recipient of a saved case.
+
+Use cases
+
+The Citizen/User is associated with: Log in with Phone Number, Ask Legal
+Question, Continue Conversation, Save Conversation as Case, Generate Legal
+Document, Analyse Uploaded Document, Buy LEX Credits, and Manage Profile &
+Preferences.
+
+The Administrator is associated with: Manage Legal Documents, Manage Document
+Templates, Manage Packages & Plans, Manage Voices, Manage Conversation Starters,
+and Manage Legal Facts.
+
+The supporting actors participate in specific use cases: the AI Assistant in Ask
+Legal Question, Generate Legal Document and Analyse Uploaded Document; the
+Payment Provider in Process Payment; and the Lawyer in Save Conversation as Case.
+
+Relationships
+
+- «include» (mandatory sub-behaviour):
+  - Log in with Phone Number includes Verify OTP.
+  - Buy LEX Credits includes Process Payment.
+- «extend» (optional behaviour):
+  - Attach Image or Audio extends Ask Legal Question.
+
+All actor-to-use-case links are plain associations. The included use cases are
+always executed as part of their base use case, while the extending use case runs
+only under a certain condition (when the user chooses to attach a file).

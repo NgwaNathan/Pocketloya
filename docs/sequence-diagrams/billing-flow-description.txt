@@ -1,0 +1,32 @@
+4.x Billing Flow Sequence Diagram Description
+
+The sequence diagram shows the order of messages exchanged between the objects
+that take part in billing a single AI request. The participants (lifelines) are
+the User, the Backend (the chat consumer that handles the request), the
+BillingService, the Wallet, the AI Provider, and the Ledger (the LexUsage record).
+
+The flow proceeds in time as follows:
+
+1.  The User sends a request to the Backend with an idempotency key.
+2.  The Backend calls begin_request on the BillingService to reserve credit.
+3.  The BillingService estimates the request cost (a self-message), considering
+    the sector, the user's tier, and the expected tokens, plus a small buffer.
+4.  The BillingService reserves the estimated LEX by debiting the Wallet.
+5.  The Wallet confirms the reservation is held (reply). If the balance is
+    insufficient it returns an error and the request stops before any AI call.
+6.  The BillingService returns the reservation to the Backend (reply).
+7.  The Backend asks the AI Provider to process the request.
+8.  The AI Provider returns the answer together with the actual token usage (reply).
+9.  The Backend calls complete_stage on the BillingService with the real usage.
+10. The BillingService computes the final LEX cost (a self-message).
+11. The BillingService creates an immutable LexUsage record in the Ledger
+    (a create message).
+12. The Backend calls reconcile_request on the BillingService.
+13. The BillingService refunds any unused reserved LEX back to the Wallet.
+14. The Wallet confirms the refund (reply).
+15. The Backend returns the answer to the User (reply).
+
+This reserve-then-reconcile design guarantees the user always has enough credit
+before an expensive AI call begins, and that the final charge reflects the actual
+usage returned by the provider. The idempotency key makes the whole exchange safe
+to retry without billing the user twice.

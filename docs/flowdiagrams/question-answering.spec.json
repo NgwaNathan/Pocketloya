@@ -1,0 +1,25 @@
+{
+  "title": "RAG Pipeline - Question Answering",
+  "nodes": [
+    { "id": "ask",      "type": "start",    "text": "User asks a\nlegal question",                         "x": 310, "y": 40 },
+    { "id": "embed",    "type": "process",  "text": "Rewrite and embed\nthe question",                       "x": 300, "y": 150 },
+    { "id": "cache",    "type": "decision", "text": "Similar answer in\nthe response cache?",                "x": 310, "y": 270 },
+    { "id": "cached",   "type": "process",  "text": "Return the\ncached answer",                             "x": 610, "y": 288 },
+    { "id": "retrieve", "type": "process",  "text": "Retrieve top relevant\nchunks from Qdrant",             "x": 300, "y": 420 },
+    { "id": "generate", "type": "process",  "text": "Generate the answer\nwith the LLM",                     "x": 300, "y": 530 },
+    { "id": "store",    "type": "process",  "text": "Store the answer\nin the response cache",                "x": 300, "y": 640 },
+    { "id": "bill",     "type": "process",  "text": "Charge LEX\n(record token usage)",                      "x": 300, "y": 750 },
+    { "id": "answer",   "type": "end",      "text": "Return the answer\nto the user",                        "x": 310, "y": 860 }
+  ],
+  "edges": [
+    { "from": "ask",      "to": "embed" },
+    { "from": "embed",    "to": "cache" },
+    { "from": "cache",    "to": "cached",   "label": "Yes" },
+    { "from": "cache",    "to": "retrieve", "label": "No" },
+    { "from": "retrieve", "to": "generate" },
+    { "from": "generate", "to": "store" },
+    { "from": "store",    "to": "bill" },
+    { "from": "cached",   "to": "bill" },
+    { "from": "bill",     "to": "answer" }
+  ]
+}

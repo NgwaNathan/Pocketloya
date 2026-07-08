@@ -1,0 +1,70 @@
+# ── Virtual environment ───────────────────────────────────────────────────────
+env/
+venv/
+.venv/
+
+# ── Python cache ──────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# ── Environment / secrets ─────────────────────────────────────────────────────
+# Contains API keys (OpenAI, Qdrant) — never commit this
+.env
+.env.*
+!.env.example
+
+# ── Django ────────────────────────────────────────────────────────────────────
+*.sqlite3
+db.sqlite3
+staticfiles/
+static/
+
+# ── Raw legal PDFs ────────────────────────────────────────────────────────────
+# Large binary files — store separately or use Git LFS
+
+# ── Generated pipeline outputs ────────────────────────────────────────────────
+# Produced by ingest.py — not source code
+ai_app/data/processed/
+ai_app/data/chunks/
+ai_app/data/logs/
+ai_app/data/embedded
+# Page images rendered by render_pages for vision transcription (scratch)
+ai_app/data/.render/
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ── IDEs ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Pytest / coverage ─────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ── Build / packaging ─────────────────────────────────────────────────────────
+dist/
+build/
+*.egg-info/
+
+documents/debuging
+documents/data
+
+# ── Celery runtime ────────────────────────────────────────────────────────────
+celerybeat-schedule
+celerybeat.pid
+
+# vision extraction scratch (resume state)
+ai_app/data/.extract/
+
+# --- final-year-project submission: keep corpus out of the repo ---
+ai_app/data/raw/
+ai_app/data/cleaned/

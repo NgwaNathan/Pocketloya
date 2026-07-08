@@ -1,0 +1,178 @@
+{
+  "name": "PocketLoya",
+  "diagram": "Entity Relationship Diagram",
+
+  "entities": [
+    { "id": "SupportedCountry", "name": "SupportedCountry", "columns": [
+      { "name": "id", "type": "INTEGER", "pk": true },
+      { "name": "country_code", "type": "VARCHAR" },
+      { "name": "long_name", "type": "VARCHAR" },
+      { "name": "currency", "type": "VARCHAR" },
+      { "name": "timezone", "type": "VARCHAR" },
+      { "name": "is_active", "type": "BOOLEAN" }
+    ] },
+
+    { "id": "User", "name": "User", "columns": [
+      { "name": "id", "type": "INTEGER", "pk": true },
+      { "name": "phone_number", "type": "VARCHAR" },
+      { "name": "name", "type": "VARCHAR" },
+      { "name": "country_id", "type": "INTEGER", "fk": true },
+      { "name": "referred_by_id", "type": "INTEGER", "fk": true },
+      { "name": "language_preference", "type": "VARCHAR" },
+      { "name": "created_at", "type": "TIMESTAMP" }
+    ] },
+
+    { "id": "UserProfile", "name": "UserProfile", "columns": [
+      { "name": "id", "type": "INTEGER", "pk": true },
+      { "name": "user_id", "type": "INTEGER", "fk": true },
+      { "name": "life_situations", "type": "JSON" },
+      { "name": "legal_interests", "type": "JSON" },
+      { "name": "occupation", "type": "VARCHAR" },
+      { "name": "profile_completed", "type": "BOOLEAN" }
+    ] },
+
+    { "id": "Wallet", "name": "Wallet", "columns": [
+      { "name": "id", "type": "UUID", "pk": true },
+      { "name": "user_id", "type": "INTEGER", "fk": true },
+      { "name": "balance", "type": "DECIMAL" },
+      { "name": "currency", "type": "VARCHAR" }
+    ] },
+
+    { "id": "ChatSession", "name": "ChatSession", "columns": [
+      { "name": "id", "type": "UUID", "pk": true },
+      { "name": "user_id", "type": "INTEGER", "fk": true },
+      { "name": "channel", "type": "VARCHAR" },
+      { "name": "summary", "type": "TEXT" },
+      { "name": "created_at", "type": "TIMESTAMP" }
+    ] },
+
+    { "id": "ChatMessage", "name": "ChatMessage", "columns": [
+      { "name": "id", "type": "INTEGER", "pk": true },
+      { "name": "session_id", "type": "UUID", "fk": true },
+      { "name": "role", "type": "VARCHAR" },
+      { "name": "content", "type": "TEXT" },
+      { "name": "created_at", "type": "TIMESTAMP" }
+    ] },
+
+    { "id": "Attachment", "name": "Attachment", "columns": [
+      { "name": "id", "type": "INTEGER", "pk": true },
+      { "name": "uploaded_by_id", "type": "INTEGER", "fk": true },
+      { "name": "filename", "type": "VARCHAR" },
+      { "name": "mime_type", "type": "VARCHAR" },
+      { "name": "status", "type": "VARCHAR" }
+    ] },
+
+    { "id": "Case", "name": "Case", "columns": [
+      { "name": "id", "type": "UUID", "pk": true },
+      { "name": "user_id", "type": "INTEGER", "fk": true },
+      { "name": "session_id", "type": "UUID", "fk": true },
+      { "name": "urgency", "type": "VARCHAR" },
+      { "name": "budget", "type": "DECIMAL" },
+      { "name": "status", "type": "VARCHAR" }
+    ] },
+
+    { "id": "DocumentTemplate", "name": "DocumentTemplate", "columns": [
+      { "name": "id", "type": "INTEGER", "pk": true },
+      { "name": "document_type", "type": "VARCHAR" },
+      { "name": "name", "type": "VARCHAR" },
+      { "name": "estimated_price_lex", "type": "DECIMAL" },
+      { "name": "is_premium", "type": "BOOLEAN" }
+    ] },
+
+    { "id": "DocumentGeneration", "name": "DocumentGeneration", "columns": [
+      { "name": "id", "type": "UUID", "pk": true },
+      { "name": "user_id", "type": "INTEGER", "fk": true },
+      { "name": "template_id", "type": "INTEGER", "fk": true },
+      { "name": "status", "type": "VARCHAR" },
+      { "name": "s3_key", "type": "VARCHAR" },
+      { "name": "created_at", "type": "TIMESTAMP" }
+    ] },
+
+    { "id": "DocumentAnalysis", "name": "DocumentAnalysis", "columns": [
+      { "name": "id", "type": "UUID", "pk": true },
+      { "name": "user_id", "type": "INTEGER", "fk": true },
+      { "name": "attachment_id", "type": "INTEGER", "fk": true },
+      { "name": "infringed", "type": "BOOLEAN" },
+      { "name": "status", "type": "VARCHAR" }
+    ] },
+
+    { "id": "Voice", "name": "Voice", "columns": [
+      { "name": "id", "type": "UUID", "pk": true },
+      { "name": "uploaded_by_id", "type": "INTEGER", "fk": true },
+      { "name": "name", "type": "VARCHAR" },
+      { "name": "language", "type": "VARCHAR" },
+      { "name": "is_public", "type": "BOOLEAN" },
+      { "name": "status", "type": "VARCHAR" }
+    ] },
+
+    { "id": "SubscriptionPlan", "name": "SubscriptionPlan", "columns": [
+      { "name": "id", "type": "INTEGER", "pk": true },
+      { "name": "country_id", "type": "INTEGER", "fk": true },
+      { "name": "name", "type": "VARCHAR" },
+      { "name": "price_usd", "type": "DECIMAL" },
+      { "name": "period_days", "type": "INTEGER" },
+      { "name": "lex_grant", "type": "DECIMAL" }
+    ] },
+
+    { "id": "UserSubscription", "name": "UserSubscription", "columns": [
+      { "name": "id", "type": "INTEGER", "pk": true },
+      { "name": "user_id", "type": "INTEGER", "fk": true },
+      { "name": "plan_id", "type": "INTEGER", "fk": true },
+      { "name": "status", "type": "VARCHAR" },
+      { "name": "expires_at", "type": "TIMESTAMP" }
+    ] },
+
+    { "id": "Package", "name": "Package", "columns": [
+      { "name": "id", "type": "INTEGER", "pk": true },
+      { "name": "country_id", "type": "INTEGER", "fk": true },
+      { "name": "name", "type": "VARCHAR" },
+      { "name": "price_usd", "type": "DECIMAL" },
+      { "name": "lex", "type": "DECIMAL" }
+    ] },
+
+    { "id": "LegalDocument", "name": "LegalDocument", "columns": [
+      { "name": "id", "type": "INTEGER", "pk": true },
+      { "name": "country_id", "type": "INTEGER", "fk": true },
+      { "name": "title", "type": "VARCHAR" },
+      { "name": "jurisdiction_scope", "type": "VARCHAR" }
+    ] },
+
+    { "id": "DYKFact", "name": "DYKFact", "columns": [
+      { "name": "id", "type": "INTEGER", "pk": true },
+      { "name": "country_id", "type": "INTEGER", "fk": true },
+      { "name": "text_en", "type": "TEXT" },
+      { "name": "text_fr", "type": "TEXT" }
+    ] },
+
+    { "id": "ConversationStarter", "name": "ConversationStarter", "columns": [
+      { "name": "id", "type": "INTEGER", "pk": true },
+      { "name": "country_id", "type": "INTEGER", "fk": true },
+      { "name": "text_en", "type": "TEXT" },
+      { "name": "text_fr", "type": "TEXT" }
+    ] }
+  ],
+
+  "relationships": [
+    { "from": "SupportedCountry", "to": "User",                "fromCard": "1", "toCard": "0..*" },
+    { "from": "User", "to": "User",                            "fromCard": "1", "toCard": "0..*", "name": "refers" },
+    { "from": "User", "to": "UserProfile",                     "fromCard": "1", "toCard": "1", "identifying": true },
+    { "from": "User", "to": "Wallet",                          "fromCard": "1", "toCard": "1" },
+    { "from": "User", "to": "ChatSession",                     "fromCard": "1", "toCard": "0..*" },
+    { "from": "ChatSession", "to": "ChatMessage",              "fromCard": "1", "toCard": "0..*", "identifying": true },
+    { "from": "User", "to": "Attachment",                      "fromCard": "1", "toCard": "0..*" },
+    { "from": "User", "to": "Case",                            "fromCard": "1", "toCard": "0..*" },
+    { "from": "ChatSession", "to": "Case",                     "fromCard": "1", "toCard": "0..*" },
+    { "from": "User", "to": "DocumentGeneration",              "fromCard": "1", "toCard": "0..*" },
+    { "from": "DocumentTemplate", "to": "DocumentGeneration",  "fromCard": "1", "toCard": "0..*" },
+    { "from": "User", "to": "DocumentAnalysis",                "fromCard": "1", "toCard": "0..*" },
+    { "from": "Attachment", "to": "DocumentAnalysis",          "fromCard": "1", "toCard": "0..1" },
+    { "from": "User", "to": "Voice",                           "fromCard": "1", "toCard": "0..*" },
+    { "from": "SupportedCountry", "to": "SubscriptionPlan",    "fromCard": "1", "toCard": "0..*" },
+    { "from": "User", "to": "UserSubscription",               "fromCard": "1", "toCard": "0..1" },
+    { "from": "SubscriptionPlan", "to": "UserSubscription",    "fromCard": "1", "toCard": "0..*" },
+    { "from": "SupportedCountry", "to": "Package",             "fromCard": "1", "toCard": "0..*" },
+    { "from": "SupportedCountry", "to": "LegalDocument",       "fromCard": "1", "toCard": "0..*" },
+    { "from": "SupportedCountry", "to": "DYKFact",             "fromCard": "1", "toCard": "0..*" },
+    { "from": "SupportedCountry", "to": "ConversationStarter", "fromCard": "1", "toCard": "0..*" }
+  ]
+}

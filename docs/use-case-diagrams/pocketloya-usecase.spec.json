@@ -1,0 +1,66 @@
+{
+  "name": "PocketLoya",
+  "diagram": "Use Case Diagram",
+
+  "actors": [
+    { "name": "Citizen / User",  "x": 70,  "y": 360 },
+    { "name": "Administrator",    "x": 70,  "y": 1120 },
+    { "name": "AI Assistant",            "x": 980, "y": 250, "stereotype": "system" },
+    { "name": "Lawyer / Legal Professional", "x": 980, "y": 470 },
+    { "name": "Payment Provider",        "x": 980, "y": 720, "stereotype": "system" }
+  ],
+
+  "usecases": [
+    { "id": "login",    "name": "Log in with Phone Number", "x": 430, "y": 70 },
+    { "id": "otp",      "name": "Verify OTP",               "x": 700, "y": 70 },
+    { "id": "ask",      "name": "Ask Legal Question",       "x": 430, "y": 200 },
+    { "id": "attach",   "name": "Attach Image or Audio",    "x": 700, "y": 200 },
+    { "id": "continue", "name": "Continue Conversation",    "x": 430, "y": 290 },
+    { "id": "case",     "name": "Save Conversation as Case","x": 430, "y": 400 },
+    { "id": "gen",      "name": "Generate Legal Document",  "x": 430, "y": 510 },
+    { "id": "analyse",  "name": "Analyse Uploaded Document","x": 430, "y": 600 },
+    { "id": "buy",      "name": "Buy LEX Credits",          "x": 430, "y": 720 },
+    { "id": "pay",      "name": "Process Payment",          "x": 700, "y": 720 },
+    { "id": "profile",  "name": "Manage Profile & Preferences", "x": 430, "y": 830 },
+
+    { "id": "a_docs",   "name": "Manage Legal Documents",       "x": 430, "y": 960 },
+    { "id": "a_tpl",    "name": "Manage Document Templates",     "x": 430, "y": 1050 },
+    { "id": "a_pkg",    "name": "Manage Packages & Plans",       "x": 430, "y": 1140 },
+    { "id": "a_voice",  "name": "Manage Voices",                 "x": 430, "y": 1230 },
+    { "id": "a_start",  "name": "Manage Conversation Starters",  "x": 430, "y": 1320 },
+    { "id": "a_facts",  "name": "Manage Legal Facts",            "x": 430, "y": 1410 }
+  ],
+
+  "associations": [
+    ["Citizen / User", "login"],
+    ["Citizen / User", "ask"],
+    ["Citizen / User", "continue"],
+    ["Citizen / User", "case"],
+    ["Citizen / User", "gen"],
+    ["Citizen / User", "analyse"],
+    ["Citizen / User", "buy"],
+    ["Citizen / User", "profile"],
+
+    ["Administrator", "a_docs"],
+    ["Administrator", "a_tpl"],
+    ["Administrator", "a_pkg"],
+    ["Administrator", "a_voice"],
+    ["Administrator", "a_start"],
+    ["Administrator", "a_facts"],
+
+    ["AI Assistant", "ask"],
+    ["AI Assistant", "gen"],
+    ["AI Assistant", "analyse"],
+    ["Lawyer / Legal Professional", "case"],
+    ["Payment Provider", "pay"]
+  ],
+
+  "includes": [
+    ["login", "otp"],
+    ["buy", "pay"]
+  ],
+
+  "extends": [
+    ["attach", "ask"]
+  ]
+}

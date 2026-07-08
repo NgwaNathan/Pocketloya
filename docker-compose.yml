@@ -1,0 +1,63 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+
+  ai_app:
+    container_name: pocketloya_api
+    build:
+      context: ./backend
+    env_file:
+      - backend/.env
+    depends_on:
+      - qdrant
+      - redis
+
+  celery:
+    container_name: pocketloya_celery
+    build:
+      context: ./backend
+    command: celery -A core worker -l info -Q default
+    env_file:
+      - backend/.env
+    depends_on:
+      - redis
+      - qdrant
+
+  celery_beat:
+    container_name: pocketloya_celery_beat
+    build:
+      context: ./backend
+    command: celery -A core beat -l info
+    env_file:
+      - backend/.env
+    depends_on:
+      - redis
+      - qdrant
+
+  call_agent:
+    container_name: poketloya_agent
+    build:
+      context: .
+      dockerfile: call_agent/Dockerfile
+    env_file:
+      - backend/.env
+    depends_on:
+      - qdrant
+
+  web:
+    container_name: pocketloya_marketting
+    build:
+      context: ./frontend/web
+    env_file:
+      - backend/.env
+
+volumes:
+  qdrant_data:
+  redis_data:
